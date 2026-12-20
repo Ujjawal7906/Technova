@@ -92,7 +92,11 @@ export function InquiryModal({ isOpen, topic, onClose }: InquiryModalProps) {
       });
 
       if (!response.ok) {
-        const errData = (await response.json().catch(() => null)) as { error?: string } | null;
+        const errData = (await response.json().catch(() => null)) as {
+          error?: string;
+          mailtoUrl?: string;
+        } | null;
+        setMailtoFallback(errData?.mailtoUrl ?? null);
         throw new Error(errData?.error || 'Could not submit inquiry.');
       }
 
@@ -238,7 +242,18 @@ export function InquiryModal({ isOpen, topic, onClose }: InquiryModalProps) {
               role="alert"
             >
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-light-error" />
-              <p className="font-body text-body-sm">{errorMessage}</p>
+              <div className="flex flex-col gap-1.5">
+                <p className="font-body text-body-sm">{errorMessage}</p>
+                {mailtoFallback && (
+                  <a
+                    href={mailtoFallback}
+                    className="self-start inline-flex items-center gap-1.5 font-label text-label-sm underline underline-offset-2 hover:opacity-80"
+                  >
+                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Send directly via Email app</span>
+                  </a>
+                )}
+              </div>
             </div>
           )}
 

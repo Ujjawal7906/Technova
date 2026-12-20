@@ -171,7 +171,11 @@ export function ContactPage() {
       });
 
       if (!response.ok) {
-        const data = (await response.json().catch(() => null)) as { error?: string } | null;
+        const data = (await response.json().catch(() => null)) as {
+          error?: string;
+          mailtoUrl?: string;
+        } | null;
+        setMailtoFallback(data?.mailtoUrl ?? null);
         throw new Error(data?.error || `Server returned ${response.status}`);
       }
 
@@ -659,11 +663,20 @@ export function ContactPage() {
                     role="alert"
                   >
                     <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-light-error" aria-hidden="true" />
-                    <div>
+                    <div className="flex flex-col gap-2">
                       <p className="font-label text-label-md text-light-error">
                         Unable to Submit Inquiry
                       </p>
                       <p className="font-body text-body-sm mt-0.5">{submitError}</p>
+                      {mailtoFallback && (
+                        <a
+                          href={mailtoFallback}
+                          className="self-start inline-flex items-center gap-1.5 font-label text-label-sm underline underline-offset-2 hover:opacity-80"
+                        >
+                          <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Send directly via Email app</span>
+                        </a>
+                      )}
                     </div>
                   </div>
                 )}
