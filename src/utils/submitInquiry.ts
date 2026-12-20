@@ -1,5 +1,7 @@
 import { SITE_CONTACT } from '../data/siteData';
 
+const FORM_SUBMIT_TIMEOUT_MS = 10_000;
+
 export interface InquirySubmissionInput {
   fullName: string;
   email: string;
@@ -71,35 +73,57 @@ export async function submitInquiry(
   const id = generateReferenceId();
   const mailtoUrl = buildMailtoUrl(id, input);
   const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(SITE_CONTACT.email)}`;
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(
+    () => controller.abort(),
+    FORM_SUBMIT_TIMEOUT_MS
+  );
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify({
-      _subject: `New Technova Inquiry: ${input.interestedIn} — ${input.fullName}`,
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: input.email,
-      'Reference ID': id,
-      'Full Name': input.fullName,
-      Email: input.email,
-      'Phone / WhatsApp': input.phone || 'Not provided',
-      'User Category': input.userCategory,
-      'Interested In': input.interestedIn,
-      Budget: input.budget,
-      Timeline: input.timeline,
-      'Preferred Contact Method': input.contactMethod,
-      Requirements: input.requirements,
-      Source: input.source,
-    }),
-  });
+  let response: Response;
+  let payload: { success?: string | boolean; message?: string } | null = null;
 
-  const payload = (await response.json().catch(() => null)) as
-    | { success?: string | boolean; message?: string }
-    | null;
+  try {
+    response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: `New Technova Inquiry: ${input.interestedIn} — ${input.fullName}`,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: input.email,
+        'Reference ID': id,
+        'Full Name': input.fullName,
+        Email: input.email,
+        'Phone / WhatsApp': input.phone || 'Not provided',
+        'User Category': input.userCategory,
+        'Interested In': input.interestedIn,
+        Budget: input.budget,
+        Timeline: input.timeline,
+        'Preferred Contact Method': input.contactMethod,
+        Requirements: input.requirements,
+        Source: input.source,
+      }),
+      signal: controller.signal,
+    });
+
+    try {
+      payload = (await response.json()) as
+        | { success?: string | boolean; message?: string }
+        | null;
+    } catch (error) {
+      if (controller.signal.aborted) throw error;
+    }
+  } catch {
+    const message = controller.signal.aborted
+      ? 'The email service did not confirm delivery within 10 seconds. Please use the email link below instead of waiting.'
+      : 'Could not reach the email service. Please use the email link below.';
+    throw new InquirySubmissionError(message, mailtoUrl);
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
 
   const isSuccess =
     response.ok &&
