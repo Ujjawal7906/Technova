@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Mail, X } from 'lucide-react';
 import { SITE_CONTACT } from '../data/siteData';
+import { InquirySubmissionError, submitInquiry } from '../utils/submitInquiry';
 
 interface InquiryModalProps {
   isOpen: boolean;
@@ -74,43 +75,28 @@ export function InquiryModal({ isOpen, topic, onClose }: InquiryModalProps) {
 
     setStatus('submitting');
     try {
-      const response = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          fullName: trimmedName,
-          email: trimmedEmail,
-          userCategory: track === 'Student Career Solutions' ? 'Student' : 'Business Owner',
-          interestedIn: topic || track,
-          budget: 'Not Decided Yet',
-          timeline: 'Flexible',
-          requirements: trimmedDetails,
-          contactMethod: 'Email',
-          consent: true,
-          source: 'modal',
-        }),
+      const data = await submitInquiry({
+        fullName: trimmedName,
+        email: trimmedEmail,
+        userCategory: track === 'Student Career Solutions' ? 'Student' : 'Business Owner',
+        interestedIn: topic || track,
+        budget: 'Not Decided Yet',
+        timeline: 'Flexible',
+        requirements: trimmedDetails,
+        contactMethod: 'Email',
+        consent: true,
+        source: 'modal',
       });
-
-      if (!response.ok) {
-        const errData = (await response.json().catch(() => null)) as {
-          error?: string;
-          mailtoUrl?: string;
-        } | null;
-        setMailtoFallback(errData?.mailtoUrl ?? null);
-        throw new Error(errData?.error || 'Could not submit inquiry.');
-      }
-
-      const data = (await response.json()) as {
-        emailSent?: boolean;
-        mailtoUrl?: string;
-      };
-      setEmailSent(Boolean(data.emailSent));
-      setMailtoFallback(data.mailtoUrl ?? null);
+      setEmailSent(data.emailSent);
+      setMailtoFallback(data.mailtoUrl);
       setStatus('success');
       setFullName('');
       setEmail('');
       setDetails('');
     } catch (err) {
+      if (err instanceof InquirySubmissionError) {
+        setMailtoFallback(err.mailtoUrl);
+      }
       setStatus('error');
       setErrorMessage(
         err instanceof Error

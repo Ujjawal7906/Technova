@@ -26,6 +26,7 @@ import {
   WHATSAPP_URL,
   type ProcessStep,
 } from '../data/siteData';
+import { InquirySubmissionError, submitInquiry } from '../utils/submitInquiry';
 
 interface FieldErrors {
   fullName?: string;
@@ -149,44 +150,22 @@ export function ContactPage() {
 
     setStatus('submitting');
     try {
-      const response = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          fullName: fullName.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          userCategory,
-          interestedIn,
-          budget,
-          timeline,
-          requirements: requirements.trim(),
-          contactMethod,
-          consent,
-          source: 'contact-page',
-        }),
+      const data = await submitInquiry({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        userCategory,
+        interestedIn,
+        budget,
+        timeline,
+        requirements: requirements.trim(),
+        contactMethod,
+        consent,
+        source: 'contact-page',
       });
-
-      if (!response.ok) {
-        const data = (await response.json().catch(() => null)) as {
-          error?: string;
-          mailtoUrl?: string;
-        } | null;
-        setMailtoFallback(data?.mailtoUrl ?? null);
-        throw new Error(data?.error || `Server returned ${response.status}`);
-      }
-
-      const data = (await response.json()) as {
-        id?: string;
-        emailSent?: boolean;
-        mailtoUrl?: string;
-      };
-      setReferenceId(data.id ?? null);
-      setEmailSent(Boolean(data.emailSent));
-      setMailtoFallback(data.mailtoUrl ?? null);
+      setReferenceId(data.id);
+      setEmailSent(data.emailSent);
+      setMailtoFallback(data.mailtoUrl);
       setStatus('success');
       setFullName('');
       setEmail('');
@@ -200,6 +179,9 @@ export function ContactPage() {
       setConsent(false);
       setFieldErrors({});
     } catch (err) {
+      if (err instanceof InquirySubmissionError) {
+        setMailtoFallback(err.mailtoUrl);
+      }
       setStatus('error');
       setSubmitError(
         err instanceof Error
