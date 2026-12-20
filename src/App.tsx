@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { ContactPage } from './components/ContactPage';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -121,6 +122,7 @@ export default function App() {
         onClose={() => setSelectedProject(null)}
         onRequestSimilar={handleOpenInquiry}
       />
+      <Analytics />
     </div>
   );
 }

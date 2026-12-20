@@ -564,11 +564,10 @@ export function ContactPage() {
                     {(['Email', 'WhatsApp', 'Either'] as const).map((method) => (
                       <label
                         key={method}
-                        className={`flex items-center gap-gutter-xs px-3 py-2.5 rounded-md border cursor-pointer transition-colors duration-150 ${
-                          contactMethod === method
-                            ? 'border-light-primary bg-light-primary-tint'
-                            : 'border-light-outline-variant bg-light-surface-container-low hover:border-light-primary/50'
-                        }`}
+                        className={`flex items-center gap-gutter-xs px-3 py-2.5 rounded-md border cursor-pointer transition-colors duration-150 ${contactMethod === method
+                          ? 'border-light-primary bg-light-primary-tint'
+                          : 'border-light-outline-variant bg-light-surface-container-low hover:border-light-primary/50'
+                          }`}
                       >
                         <input
                           type="radio"
@@ -698,10 +697,10 @@ export function ContactPage() {
                 item.variant === 'primary'
                   ? 'bg-light-primary text-light-on-primary'
                   : item.variant === 'primary-tint'
-                  ? 'bg-light-primary-tint text-light-primary border border-light-outline-variant'
-                  : item.variant === 'secondary-tint'
-                  ? 'bg-light-secondary-tint text-light-secondary border border-light-outline-variant'
-                  : 'bg-light-secondary text-light-on-secondary';
+                    ? 'bg-light-primary-tint text-light-primary border border-light-outline-variant'
+                    : item.variant === 'secondary-tint'
+                      ? 'bg-light-secondary-tint text-light-secondary border border-light-outline-variant'
+                      : 'bg-light-secondary text-light-on-secondary';
 
               return (
                 <div
