@@ -132,56 +132,29 @@ export default async function handler(
     createdAt: new Date().toISOString(),
   };
 
-  const emailResult = await deliverInquiryEmail(record);
-  const mailtoUrl = buildMailtoUrl(record);
+  const originHeader =
+    (typeof req.headers?.origin === 'string' && req.headers.origin) ||
+    (typeof req.headers?.host === 'string' ? `https://${req.headers.host}` : undefined);
 
-  if (!emailResult.sent) {
-    res.status(502).json({
-      id: record.id,
-      createdAt: record.createdAt,
-      recipientEmail: TARGET_INQUIRY_EMAIL,
-      emailSent: false,
-      error:
-        emailResult.message ||
-        'Email delivery is not configured. Please use the email link below.',
-      mailtoUrl,
-    });
-    return;
-  }
-
-  res.status(201).json({
-    id: record.id,
-    createdAt: record.createdAt,
-    recipientEmail: TARGET_INQUIRY_EMAIL,
-    emailSent: true,
-    mailtoUrl,
-  });
-}
-
-async function deliverInquiryEmail(
-  record: InquiryPayload
-): Promise<{ sent: boolean; message?: string }> {
-  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
-  if (!web3FormsKey) {
-    return {
-      sent: false,
-      message: 'WEB3FORMS_ACCESS_KEY is not configured on the server.',
-    };
-  }
+  let emailSent = false;
+  let emailMessage: string | undefined;
 
   try {
-    const response = await fetch('https://api.web3forms.com/submit', {
+    const endpoint =
+      process.env.INQUIRY_FORM_ENDPOINT ||
+      `https://formsubmit.co/ajax/${encodeURIComponent(TARGET_INQUIRY_EMAIL)}`;
+
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        ...(originHeader ? { Origin: originHeader, Referer: `${originHeader}/` } : {}),
       },
-      signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
-        access_key: web3FormsKey,
-        subject: `New Technova Inquiry: ${record.interestedIn} — ${record.fullName}`,
-        from_name: record.fullName,
-        replyto: record.email,
+        _subject: `New Technova Inquiry: ${record.interestedIn} — ${record.fullName}`,
+        _template: 'table',
+        _captcha: 'false',
         'Reference ID': record.id,
         'Full Name': record.fullName,
         Email: record.email,
@@ -197,18 +170,25 @@ async function deliverInquiryEmail(
     });
 
     const payload = (await response.json().catch(() => null)) as
-      | { success?: boolean; message?: string }
+      | { success?: string | boolean; message?: string }
       | null;
 
-    if (response.ok && payload?.success) {
-      return { sent: true };
+    if (response.ok && payload && (payload.success === true || payload.success === 'true')) {
+      emailSent = true;
+    } else {
+      emailMessage =
+        payload?.message || 'Email relay requires one-time activation or is unreachable.';
     }
-
-    return {
-      sent: false,
-      message: payload?.message || `Web3Forms returned ${response.status}.`,
-    };
   } catch {
-    return { sent: false, message: 'Could not reach Web3Forms email service.' };
+    emailMessage = 'Could not reach email relay from the server.';
   }
+
+  res.status(201).json({
+    id: record.id,
+    createdAt: record.createdAt,
+    recipientEmail: TARGET_INQUIRY_EMAIL,
+    emailSent,
+    emailMessage,
+    mailtoUrl: buildMailtoUrl(record),
+  });
 }

@@ -76,29 +76,25 @@ function buildMailtoUrl(record: InquiryRecord): string {
 }
 
 async function forwardInquiryEmail(
-  record: InquiryRecord
+  record: InquiryRecord,
+  originHeader?: string
 ): Promise<{ sent: boolean; message?: string }> {
-  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
-  if (!web3FormsKey) {
-    return {
-      sent: false,
-      message: 'WEB3FORMS_ACCESS_KEY is not configured on the server.',
-    };
-  }
-
   try {
-    const response = await fetch('https://api.web3forms.com/submit', {
+    const endpoint =
+      process.env.INQUIRY_FORM_ENDPOINT ||
+      `https://formsubmit.co/ajax/${encodeURIComponent(TARGET_INQUIRY_EMAIL)}`;
+
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        ...(originHeader ? { Origin: originHeader, Referer: `${originHeader}/` } : {}),
       },
-      signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
-        access_key: web3FormsKey,
-        subject: `New Technova Inquiry: ${record.interestedIn} — ${record.fullName}`,
-        from_name: record.fullName,
-        replyto: record.email,
+        _subject: `New Technova Inquiry: ${record.interestedIn} — ${record.fullName}`,
+        _template: 'table',
+        _captcha: 'false',
         'Reference ID': record.id,
         'Full Name': record.fullName,
         Email: record.email,
@@ -114,21 +110,25 @@ async function forwardInquiryEmail(
     });
 
     const payload = (await response.json().catch(() => null)) as
-      | { success?: boolean; message?: string }
+      | { success?: string | boolean; message?: string }
       | null;
 
-    if (response.ok && payload?.success) {
+    if (
+      response.ok &&
+      payload &&
+      (payload.success === true || payload.success === 'true')
+    ) {
       return { sent: true };
     }
 
     return {
       sent: false,
-      message: payload?.message || `Web3Forms returned ${response.status}.`,
+      message: payload?.message || 'Email relay requires one-time activation or is unreachable.',
     };
   } catch {
     return {
       sent: false,
-      message: 'Could not reach Web3Forms email service from the server.',
+      message: 'Could not reach email relay from the server.',
     };
   }
 }
@@ -201,7 +201,11 @@ async function startServer() {
       return;
     }
 
-    const emailResult = await forwardInquiryEmail(record);
+    const originHeader =
+      (typeof req.headers.origin === 'string' && req.headers.origin) ||
+      process.env.APP_URL ||
+      undefined;
+    const emailResult = await forwardInquiryEmail(record, originHeader);
     const mailtoUrl = buildMailtoUrl(record);
 
     res.status(201).json({
