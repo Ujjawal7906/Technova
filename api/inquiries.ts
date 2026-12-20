@@ -132,11 +132,7 @@ export default async function handler(
     createdAt: new Date().toISOString(),
   };
 
-  const originHeader =
-    (typeof req.headers?.origin === 'string' && req.headers.origin) ||
-    (typeof req.headers?.host === 'string' ? `https://${req.headers.host}` : undefined);
-
-  const emailResult = await deliverInquiryEmail(record, originHeader);
+  const emailResult = await deliverInquiryEmail(record);
   const mailtoUrl = buildMailtoUrl(record);
 
   if (!emailResult.sent) {
@@ -147,7 +143,7 @@ export default async function handler(
       emailSent: false,
       error:
         emailResult.message ||
-        'Email delivery is not configured or the relay failed. Please use the email link below.',
+        'Email delivery is not configured. Please use the email link below.',
       mailtoUrl,
     });
     return;
@@ -163,120 +159,29 @@ export default async function handler(
 }
 
 async function deliverInquiryEmail(
-  record: InquiryPayload,
-  originHeader?: string
+  record: InquiryPayload
 ): Promise<{ sent: boolean; message?: string }> {
-  const resendApiKey = process.env.RESEND_API_KEY?.trim();
-  if (resendApiKey) {
-    try {
-      const fromAddress =
-        process.env.RESEND_FROM_EMAIL?.trim() || 'Technova <onboarding@resend.dev>';
-      const response = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendApiKey}`,
-          'Content-Type': 'application/json',
-        },
-        signal: AbortSignal.timeout(10000),
-        body: JSON.stringify({
-          from: fromAddress,
-          to: [TARGET_INQUIRY_EMAIL],
-          reply_to: record.email,
-          subject: `New Technova Inquiry: ${record.interestedIn} — ${record.fullName}`,
-          text: [
-            `Reference ID: ${record.id}`,
-            `Full Name: ${record.fullName}`,
-            `Email: ${record.email}`,
-            `Phone / WhatsApp: ${record.phone || 'Not provided'}`,
-            `User Category: ${record.userCategory}`,
-            `Interested In: ${record.interestedIn}`,
-            `Budget: ${record.budget}`,
-            `Timeline: ${record.timeline}`,
-            `Preferred Contact Method: ${record.contactMethod}`,
-            `Source: ${record.source}`,
-            '',
-            'Requirements:',
-            record.requirements,
-          ].join('\n'),
-        }),
-      });
-
-      if (response.ok) {
-        return { sent: true };
-      }
-      const errBody = (await response.json().catch(() => null)) as
-        | { message?: string }
-        | null;
-      return {
-        sent: false,
-        message: errBody?.message || `Resend returned ${response.status}.`,
-      };
-    } catch {
-      return { sent: false, message: 'Could not reach Resend email service.' };
-    }
-  }
-
   const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
-  if (web3FormsKey) {
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        signal: AbortSignal.timeout(10000),
-        body: JSON.stringify({
-          access_key: web3FormsKey,
-          subject: `New Technova Inquiry: ${record.interestedIn} — ${record.fullName}`,
-          from_name: record.fullName,
-          replyto: record.email,
-          'Reference ID': record.id,
-          'Full Name': record.fullName,
-          Email: record.email,
-          'Phone / WhatsApp': record.phone || 'Not provided',
-          'User Category': record.userCategory,
-          'Interested In': record.interestedIn,
-          Budget: record.budget,
-          Timeline: record.timeline,
-          'Preferred Contact Method': record.contactMethod,
-          Requirements: record.requirements,
-          Source: record.source,
-        }),
-      });
-      const payload = (await response.json().catch(() => null)) as
-        | { success?: boolean; message?: string }
-        | null;
-      if (response.ok && payload?.success) {
-        return { sent: true };
-      }
-      return {
-        sent: false,
-        message: payload?.message || `Web3Forms returned ${response.status}.`,
-      };
-    } catch {
-      return { sent: false, message: 'Could not reach Web3Forms email service.' };
-    }
+  if (!web3FormsKey) {
+    return {
+      sent: false,
+      message: 'WEB3FORMS_ACCESS_KEY is not configured on the server.',
+    };
   }
 
   try {
-    const endpoint =
-      process.env.INQUIRY_FORM_ENDPOINT ||
-      `https://formsubmit.co/ajax/${encodeURIComponent(TARGET_INQUIRY_EMAIL)}`;
-
-    const response = await fetch(endpoint, {
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
-        'User-Agent': 'Technova-Inquiry-Server/1.0',
-        ...(originHeader ? { Origin: originHeader, Referer: `${originHeader}/` } : {}),
       },
       signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
-        _subject: `New Technova Inquiry: ${record.interestedIn} — ${record.fullName}`,
-        _template: 'table',
-        _captcha: 'false',
+        access_key: web3FormsKey,
+        subject: `New Technova Inquiry: ${record.interestedIn} — ${record.fullName}`,
+        from_name: record.fullName,
+        replyto: record.email,
         'Reference ID': record.id,
         'Full Name': record.fullName,
         Email: record.email,
@@ -292,23 +197,18 @@ async function deliverInquiryEmail(
     });
 
     const payload = (await response.json().catch(() => null)) as
-      | { success?: string | boolean; message?: string }
+      | { success?: boolean; message?: string }
       | null;
 
-    if (response.ok && payload && (payload.success === true || payload.success === 'true')) {
+    if (response.ok && payload?.success) {
       return { sent: true };
     }
 
     return {
       sent: false,
-      message:
-        payload?.message ||
-        `Email relay failed (${response.status}). Configure RESEND_API_KEY or WEB3FORMS_ACCESS_KEY in Vercel.`,
+      message: payload?.message || `Web3Forms returned ${response.status}.`,
     };
   } catch {
-    return {
-      sent: false,
-      message: 'Could not reach email relay from the server.',
-    };
+    return { sent: false, message: 'Could not reach Web3Forms email service.' };
   }
 }
