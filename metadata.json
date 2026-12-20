@@ -1,0 +1,6 @@
+{
+  "name": "Technova",
+  "description": "AI-powered digital growth and career branding studio helping businesses grow and students build future-ready careers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

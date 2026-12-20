@@ -1,0 +1,910 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technova — Contact Us (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ee72a5bfedbcaa9a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0A224E',
+        'brand-blue': '#0066FF',
+        'brand-teal': '#00C9B1',
+        'light-primary': '#0050CB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0066FF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EEF4FF',
+        'light-secondary': '#006B5D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#00C9B1',
+        'light-on-secondary-container': '#00201B',
+        'light-secondary-tint': '#E6FAF7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0A224E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EFF2F7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F9FC',
+        'light-surface-container': '#F1F4F9',
+        'light-surface-container-high': '#E6EBF3',
+        'light-surface-container-highest': '#DCE3EE',
+        'light-on-surface': '#0A224E',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0A224E',
+        'light-inverse-on-surface': '#F8F9FC',
+        'light-inverse-primary': '#8AA8FF',
+        'dark-primary': '#8AA8FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#0066FF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#38DDC4',
+        'dark-on-secondary': '#003730',
+        'dark-secondary-container': '#00C9B1',
+        'dark-on-secondary-container': '#00201B',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#06122B',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0A1936',
+        'dark-surface-container-lowest': '#06122B',
+        'dark-surface-container-low': '#0F2247',
+        'dark-surface-container': '#162B54',
+        'dark-surface-container-high': '#1E3563',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E3563',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '220ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .technova-hero-gradient {
+      background: radial-gradient(circle at 80% 20%, rgba(0, 102, 255, 0.07) 0%, rgba(0, 201, 177, 0.05) 45%, rgba(255, 255, 255, 0) 75%);
+    }
+    .technova-cta-gradient {
+      background: linear-gradient(135deg, #0A224E 0%, #0046B8 55%, #008B7B 100%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-primary-tint selection:text-light-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- MOBILE NAVIGATION BAR (Shared Shell) -->
+    <header class="sticky top-0 z-50 bg-light-surface border-b border-light-outline-variant">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../technova-home-mobile/TechnovaHomeMobile.html#home" class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded" aria-label="Technova Home">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZ_y2JEn-y67WdTpO72eaoYPR0_KF91HJhZOP5ZgNRlIvfZk3nJyiLNRsy232wyGllD__qQEAsLAPWm6dRI9QletY04RgYk8mdmaBoB0goIElCJ90TxF-XGvSfL3ZBIsfG10sTbwp06cuqwSlMcNKqiYT-M4tWONax4XKSZ467nS-kytE03-EDkf7Q5DF-uXneMuGaie96cUZAZZm7wvwvVW4E-cWqLP5PIiPz1nk00VuCd4pM_KNPoWJd" alt="Technova" class="h-8 w-auto object-contain" data-stitch-original-src="c65b5e064d2af928===../../uploads/image-7f5ff1.png">
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#inquiry-form-section" onclick="focusInquiryForm()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Let&#39;s Talk</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu-drawer" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" class="lucide lucide-menu w-5 h-5" aria-hidden="true"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu-drawer" class="border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-lg" hidden>
+        <nav class="flex flex-col gap-gutter-md" aria-label="Mobile Navigation">
+          <a href="../technova-home-mobile/TechnovaHomeMobile.html#home" class="mobile-nav-link font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Home</a>
+          <a href="../technova-home-mobile/TechnovaHomeMobile.html#about" class="mobile-nav-link font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">About</a>
+          <a href="../technova-home-mobile/TechnovaHomeMobile.html#services" class="mobile-nav-link font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Services</a>
+          <a href="../technova-home-mobile/TechnovaHomeMobile.html#work" class="mobile-nav-link font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Our Work</a>
+          <a href="../technova-home-mobile/TechnovaHomeMobile.html#pricing" class="mobile-nav-link font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Pricing</a>
+          <a href="#contact-hero" class="mobile-nav-link font-label text-label-lg text-light-primary py-1" data-design-text-token="label-lg">Contact</a>
+          <a href="#inquiry-form-section" onclick="focusInquiryForm()" class="mobile-nav-link mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Let&#39;s Talk</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- SECTION 1: CONTACT HERO -->
+      <section id="contact-hero" class="bg-light-surface technova-hero-gradient py-section-sm overflow-hidden">
+        <div class="px-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col items-start gap-gutter-md">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-primary-tint text-light-primary border border-light-outline-variant font-label text-label-sm tracking-wide">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
+              <span data-design-text-token="label-sm">LET&#39;S CONNECT</span>
+            </span>
+
+            <h1 class="font-headline text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+              Let&#39;s Build Something Amazing Together.
+            </h1>
+
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Have a business idea, a creative project, or a career goal? We&#39;d love to hear about it. Tell us what you&#39;re looking for, and let&#39;s explore how Technova can help you move forward.
+            </p>
+
+            <div class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
+              <a href="#inquiry-form-section" onclick="focusInquiryForm()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Start a Project</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+
+              <a href="../technova-home-mobile/TechnovaHomeMobile.html#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3.5 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Explore Our Services</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Abstract Visual Inspired by Technova Logo -->
+          <div class="flex items-center justify-center">
+            <div class="relative w-full max-w-[280px] aspect-square bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md shadow-sm flex items-center justify-center overflow-hidden">
+              
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: CONTACT INFORMATION & INQUIRY FORM -->
+      <section id="inquiry-form-section" class="bg-light-surface-container-low py-section-sm border-y border-light-outline-variant scroll-mt-20">
+        <div class="px-gutter-md flex flex-col gap-gutter-xl">
+
+          <!-- CONTACT INFORMATION -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-display-md-mobile text-light-on-surface text-balance" data-design-text-token="display-md-mobile">
+                Let&#39;s Start a Conversation
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Choose the best way to reach us. Whether you are a business looking for digital solutions or a student building your professional identity, we&#39;re here to help.
+              </p>
+            </div>
+
+            <!-- 3 Contact Cards -->
+            <div class="flex flex-col gap-gutter-md">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-lg bg-light-primary-tint text-light-primary flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" class="lucide lucide-mail w-5 h-5" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-primary-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Email Us</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface mt-1" data-design-text-token="title-lg">Email Support</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Send us your requirements and project details.
+                </p>
+                <p class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">[YOUR BUSINESS EMAIL]</p>
+                <div class="pt-gutter-xs">
+                  <a href="mailto:[YOUR_BUSINESS_EMAIL]" class="inline-flex items-center justify-center gap-gutter-xs w-full px-gutter-md py-2.5 rounded bg-light-primary-tint text-light-primary font-label text-label-md">
+                    <span data-design-text-token="label-md">Send an Email</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" class="lucide lucide-arrow-up-right w-4 h-4" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-lg bg-light-secondary-tint text-light-secondary flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" class="lucide lucide-message-circle w-5 h-5" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-tint text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">WhatsApp</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface mt-1" data-design-text-token="title-lg">Chat With Us</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Have a quick question? Connect with us directly on WhatsApp.
+                </p>
+                <div class="pt-gutter-xs">
+                  <a href="https://wa.me/[YOUR_WHATSAPP_NUMBER]" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs w-full px-gutter-md py-2.5 rounded bg-light-secondary-tint text-light-secondary font-label text-label-md">
+                    <span data-design-text-token="label-md">Chat on WhatsApp</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" class="lucide lucide-arrow-up-right w-4 h-4" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-lg bg-light-primary-tint text-light-primary flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="briefcase" class="lucide lucide-briefcase w-5 h-5" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-primary-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Business Inquiries</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface mt-1" data-design-text-token="title-lg">Project Consultation</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Discuss your requirements, goals, and project expectations with our team.
+                </p>
+                <div class="pt-gutter-xs">
+                  <button type="button" onclick="focusInquiryForm()" class="inline-flex items-center justify-center gap-gutter-xs w-full px-gutter-md py-2.5 rounded bg-light-primary-tint text-light-primary font-label text-label-md">
+                    <span data-design-text-token="label-md">Discuss Your Project</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Social Links -->
+            <div class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Follow &amp; Connect</span>
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <a href="https://instagram.com/[YOUR_INSTAGRAM_HANDLE]" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                  <span data-design-text-token="label-sm">Instagram</span>
+                </a>
+                <a href="https://linkedin.com/company/[YOUR_LINKEDIN_SLUG]" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  <span data-design-text-token="label-sm">LinkedIn</span>
+                </a>
+                <a href="https://facebook.com/[YOUR_FACEBOOK_PAGE]" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                  <span data-design-text-token="label-sm">Facebook</span>
+                </a>
+                <a href="https://github.com/[YOUR_GITHUB_ORG]" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                  <span data-design-text-token="label-sm">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT INQUIRY FORM -->
+          <div class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md shadow-md">
+            <div class="border-b border-light-outline-variant pb-gutter-sm mb-gutter-md">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+                Tell Us About Your Project
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">
+                Share a few details so we can understand your requirements.
+              </p>
+            </div>
+
+            <form id="project-inquiry-form" novalidate class="flex flex-col gap-gutter-sm">
+              <div>
+                <label for="inq-name" class="block font-label text-label-md text-light-on-surface mb-1">
+                  Full Name <span class="text-light-error" aria-hidden="true">*</span>
+                </label>
+                <input id="inq-name" name="fullName" type="text" required autocomplete="name" placeholder="Your full name" class="w-full rounded-md border-light-outline-variant bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-light-primary text-body-md" aria-describedby="err-name">
+                <p id="err-name" class="mt-1 font-body text-body-sm text-light-error" hidden></p>
+              </div>
+
+              <div>
+                <label for="inq-email" class="block font-label text-label-md text-light-on-surface mb-1">
+                  Email Address <span class="text-light-error" aria-hidden="true">*</span>
+                </label>
+                <input id="inq-email" name="email" type="email" required autocomplete="email" placeholder="you@domain.com" class="w-full rounded-md border-light-outline-variant bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-light-primary text-body-md" aria-describedby="err-email">
+                <p id="err-email" class="mt-1 font-body text-body-sm text-light-error" hidden></p>
+              </div>
+
+              <div>
+                <label for="inq-phone" class="block font-label text-label-md text-light-on-surface mb-1">
+                  Phone / WhatsApp Number <span class="font-body text-body-sm text-light-on-surface-variant">(Optional)</span>
+                </label>
+                <input id="inq-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" class="w-full rounded-md border-light-outline-variant bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-light-primary text-body-md" aria-describedby="err-phone">
+                <p id="err-phone" class="mt-1 font-body text-body-sm text-light-error" hidden></p>
+              </div>
+
+              <div>
+                <label for="inq-category" class="block font-label text-label-md text-light-on-surface mb-1">
+                  I Am A <span class="text-light-error" aria-hidden="true">*</span>
+                </label>
+                <select id="inq-category" name="userCategory" required class="w-full rounded-md border-light-outline-variant bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-light-primary text-body-md">
+                  <option value="Business Owner">Business Owner</option>
+                  <option value="Startup / Entrepreneur">Startup / Entrepreneur</option>
+                  <option value="Student">Student</option>
+                  <option value="Freelancer">Freelancer</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inq-service" class="block font-label text-label-md text-light-on-surface mb-1">
+                  I&#39;m Interested In <span class="text-light-error" aria-hidden="true">*</span>
+                </label>
+                <select id="inq-service" name="interestedIn" required class="w-full rounded-md border-light-outline-variant bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-light-primary text-body-md"><option value="Website Development">Website Development</option><option value="Social Media Design">Social Media Design</option><option value="AI Video Production">AI Video Production</option><option value="Branding &amp; Logo Design">Branding &amp; Logo Design</option><option value="AI Automation">AI Automation</option><option value="Landing Page Development">Landing Page Development</option><option value="Other">Other</option></select>
+              </div>
+
+              <div>
+                <label for="inq-budget" class="block font-label text-label-md text-light-on-surface mb-1">
+                  Project Budget
+                </label>
+                <select id="inq-budget" name="budget" class="w-full rounded-md border-light-outline-variant bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-light-primary text-body-md">
+                  <option value="Not Decided Yet">Not Decided Yet</option>
+                  <option value="Under ₹2,000">Under ₹2,000</option>
+                  <option value="₹2,000 – ₹5,000">₹2,000 – ₹5,000</option>
+                  <option value="₹5,000 – ₹10,000">₹5,000 – ₹10,000</option>
+                  <option value="₹10,000 – ₹25,000">₹10,000 – ₹25,000</option>
+                  <option value="₹25,000+">₹25,000+</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inq-timeline" class="block font-label text-label-md text-light-on-surface mb-1">
+                  Project Timeline
+                </label>
+                <select id="inq-timeline" name="timeline" class="w-full rounded-md border-light-outline-variant bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-light-primary text-body-md">
+                  <option value="As Soon As Possible">As Soon As Possible</option>
+                  <option value="Within 1–2 Weeks">Within 1–2 Weeks</option>
+                  <option value="Within 1 Month">Within 1 Month</option>
+                  <option value="Flexible">Flexible</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inq-details" class="block font-label text-label-md text-light-on-surface mb-1">
+                  Tell Us More About Your Requirements <span class="text-light-error" aria-hidden="true">*</span>
+                </label>
+                <textarea id="inq-details" name="requirements" rows="4" required placeholder="Describe your project, goals, requirements, or the support you&#39;re looking for..." class="w-full rounded-md border-light-outline-variant bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-light-primary text-body-md" aria-describedby="err-details"></textarea>
+                <p id="err-details" class="mt-1 font-body text-body-sm text-light-error" hidden></p>
+              </div>
+
+              <fieldset>
+                <legend class="block font-label text-label-md text-light-on-surface mb-1.5">Preferred Contact Method</legend>
+                <div class="grid grid-cols-3 gap-gutter-xs">
+                  <label class="flex items-center gap-1.5 px-2.5 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer has-[:checked]:border-light-primary has-[:checked]:bg-light-primary-tint">
+                    <input type="radio" name="contactMethod" value="Email" checked class="text-light-primary focus:ring-light-primary">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Email</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 px-2.5 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer has-[:checked]:border-light-primary has-[:checked]:bg-light-primary-tint">
+                    <input type="radio" name="contactMethod" value="WhatsApp" class="text-light-primary focus:ring-light-primary">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">WhatsApp</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 px-2.5 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer has-[:checked]:border-light-primary has-[:checked]:bg-light-primary-tint">
+                    <input type="radio" name="contactMethod" value="Either" class="text-light-primary focus:ring-light-primary">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Either</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div>
+                <label class="flex items-start gap-gutter-sm cursor-pointer">
+                  <input id="inq-consent" name="consent" type="checkbox" required class="mt-0.5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary" aria-describedby="err-consent">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    I agree to be contacted by Technova regarding my inquiry.
+                  </span>
+                </label>
+                <p id="err-consent" class="mt-1 font-body text-body-sm text-light-error" hidden></p>
+              </div>
+
+              <div id="form-success-banner" class="p-gutter-md rounded-md bg-light-secondary-tint border border-light-secondary/30 text-light-secondary flex items-start gap-gutter-sm" role="status" hidden>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" class="lucide lucide-check-circle-2 w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                <div>
+                  <p class="font-label text-label-md" data-design-text-token="label-md">Project Inquiry Sent</p>
+                  <p class="font-body text-body-sm mt-0.5" data-design-text-token="body-sm">Thank you for reaching out. We have received your project details and will respond via your preferred contact method.</p>
+                </div>
+              </div>
+
+              <div id="form-error-banner" class="p-gutter-md rounded-md bg-light-error-container border border-light-error/30 text-light-on-error-container flex items-start gap-gutter-sm" role="alert" hidden>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="alert-circle" class="lucide lucide-alert-circle w-5 h-5 shrink-0 mt-0.5 text-light-error" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+                <div>
+                  <p class="font-label text-label-md text-light-error" data-design-text-token="label-md">Unable to Submit Inquiry</p>
+                  <p id="form-error-text" class="font-body text-body-sm mt-0.5" data-design-text-token="body-sm">Submission failed. Please try again or reach out directly via email or WhatsApp.</p>
+                </div>
+              </div>
+
+              <button id="inq-submit-btn" type="submit" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm w-full py-3.5 px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-state-change">
+                <span id="inq-submit-label" data-design-text-token="label-lg">Send Project Inquiry</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 4: WHY CONNECT WITH TECHNOVA? -->
+      <section class="bg-light-surface py-section-sm">
+        <div class="px-gutter-md flex flex-col gap-gutter-lg">
+          <div class="text-center">
+            <h2 class="font-headline text-display-md-mobile text-light-on-surface mb-gutter-sm text-balance" data-design-text-token="display-md-mobile">
+              Your Vision. Our Digital Expertise.
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              We believe every great project starts with a conversation.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <article class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-md bg-light-primary-tint text-light-primary flex items-center justify-center mb-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sliders-horizontal" class="lucide lucide-sliders-horizontal w-5 h-5" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Personalized Approach</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Solutions tailored to your goals and requirements.</p>
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-tint text-light-secondary flex items-center justify-center mb-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lightbulb" class="lucide lucide-lightbulb w-5 h-5" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Creative Thinking</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fresh ideas combined with practical execution.</p>
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-md bg-light-primary-tint text-light-primary flex items-center justify-center mb-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cpu" class="lucide lucide-cpu w-5 h-5" aria-hidden="true"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Modern Technology</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">AI-powered tools and modern development practices.</p>
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-tint text-light-secondary flex items-center justify-center mb-1">
+                <i data-lucide="message-square-check" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Transparent Communication</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Clear project discussions, expectations, and updates.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: HOW IT WORKS (Vertical Timeline on Mobile) -->
+      <section class="bg-light-surface-container-low py-section-sm border-y border-light-outline-variant">
+        <div class="px-gutter-md flex flex-col gap-gutter-lg">
+          <div class="text-center">
+            <h2 class="font-headline text-display-md-mobile text-light-on-surface text-balance" data-design-text-token="display-md-mobile">
+              What Happens After You Contact Us?
+            </h2>
+          </div>
+
+          <div class="relative flex flex-col gap-gutter-md pl-gutter-md border-l-2 border-light-outline-variant ml-3">
+            <!-- Step 1 -->
+            <div class="relative bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between mb-1">
+                <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" class="lucide lucide-send w-4 h-4" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">STEP 01</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Submit Your Inquiry</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tell us about your requirements and goals.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between mb-1">
+                <div class="w-10 h-10 rounded-full bg-light-primary-tint text-light-primary border border-light-outline-variant flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="messages-square" class="lucide lucide-messages-square w-4 h-4" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"></path><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"></path></svg>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">STEP 02</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Initial Discussion</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">We review your inquiry and discuss the project.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between mb-1">
+                <div class="w-10 h-10 rounded-full bg-light-secondary-tint text-light-secondary border border-light-outline-variant flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-check-2" class="lucide lucide-file-check-2 w-4 h-4" aria-hidden="true"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m3 15 2 2 4-4"></path></svg>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">STEP 03</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Proposal &amp; Planning</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">We share the proposed scope, timeline, and pricing.</p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="relative bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between mb-1">
+                <div class="w-10 h-10 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rocket" class="lucide lucide-rocket w-4 h-4" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">STEP 04</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Let&#39;s Get Started</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Once everything is agreed upon, we begin working together.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: FINAL CTA -->
+      <section class="bg-light-surface py-section-sm">
+        <div class="px-gutter-md">
+          <div class="technova-cta-gradient rounded-xl px-gutter-lg py-section-sm text-center text-light-on-primary shadow-md flex flex-col items-center gap-gutter-md">
+            <h2 class="font-headline text-display-md-mobile text-light-on-primary text-balance" data-design-text-token="display-md-mobile">
+              Great Things Start With a Conversation.
+            </h2>
+            <p class="font-body text-body-md text-light-on-primary/90 text-pretty" data-design-text-token="body-md">
+              Have an idea in mind? Let&#39;s turn it into something meaningful.
+            </p>
+            <div class="w-full pt-gutter-xs">
+              <a href="#inquiry-form-section" onclick="focusInquiryForm()" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3.5 rounded bg-light-surface text-light-on-surface font-label text-label-lg shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Start Your Project</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- DARK FOOTER (Shared Shell) -->
+    <footer class="bg-dark-background border-t border-dark-outline-variant pt-section-sm pb-gutter-xl text-dark-on-surface">
+      <div class="px-gutter-md flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <a href="../technova-home-mobile/TechnovaHomeMobile.html#home" class="inline-flex items-center self-start bg-light-surface px-3.5 py-2 rounded-md shadow-sm" aria-label="Technova">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZ_y2JEn-y67WdTpO72eaoYPR0_KF91HJhZOP5ZgNRlIvfZk3nJyiLNRsy232wyGllD__qQEAsLAPWm6dRI9QletY04RgYk8mdmaBoB0goIElCJ90TxF-XGvSfL3ZBIsfG10sTbwp06cuqwSlMcNKqiYT-M4tWONax4XKSZ467nS-kytE03-EDkf7Q5DF-uXneMuGaie96cUZAZZm7wvwvVW4E-cWqLP5PIiPz1nk00VuCd4pM_KNPoWJd" alt="Technova" class="h-8 w-auto object-contain" data-stitch-original-src="c65b5e064d2af928===../../uploads/image-7f5ff1.png">
+          </a>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Technova is an AI-powered digital growth and career branding studio helping businesses grow and students build their professional identities through creativity and technology.
+          </p>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="https://linkedin.com/company/[YOUR_LINKEDIN_SLUG]" target="_blank" rel="noopener noreferrer" aria-label="Technova on LinkedIn" class="w-9 h-9 rounded bg-dark-surface border border-dark-outline-variant text-dark-on-surface-variant flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="https://instagram.com/[YOUR_INSTAGRAM_HANDLE]" target="_blank" rel="noopener noreferrer" aria-label="Technova on Instagram" class="w-9 h-9 rounded bg-dark-surface border border-dark-outline-variant text-dark-on-surface-variant flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            </a>
+            <a href="https://github.com/[YOUR_GITHUB_ORG]" target="_blank" rel="noopener noreferrer" aria-label="Technova on GitHub" class="w-9 h-9 rounded bg-dark-surface border border-dark-outline-variant text-dark-on-surface-variant flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+            </a>
+            <a href="https://facebook.com/[YOUR_FACEBOOK_PAGE]" target="_blank" rel="noopener noreferrer" aria-label="Technova on Facebook" class="w-9 h-9 rounded bg-dark-surface border border-dark-outline-variant text-dark-on-surface-variant flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-lg pb-gutter-lg border-b border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-label-md text-dark-on-surface uppercase tracking-wider mb-1" data-design-text-token="label-md">Navigation</h3>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#home" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Home</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#about" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">About</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#services" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Services</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#work" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Our Work</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#pricing" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Pricing</a>
+            <a href="#contact-hero" class="font-body text-body-sm text-dark-primary" data-design-text-token="body-sm">Contact</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-label-md text-dark-on-surface uppercase tracking-wider mb-1" data-design-text-token="label-md">Business</h3>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#business-services" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Website Development</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#business-services" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Social Media Design</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#business-services" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">AI Video Production</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#business-services" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Brand Identity</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#business-services" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">AI Automation</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-label-md text-dark-on-surface uppercase tracking-wider mb-1" data-design-text-token="label-md">Students</h3>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#student-services" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Portfolio Website</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#student-services" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Resume Building</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#student-services" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">LinkedIn Optimization</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#student-services" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Mini Projects</a>
+            <a href="../technova-home-mobile/TechnovaHomeMobile.html#student-services" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Final Year Guidance</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-label-md text-dark-on-surface uppercase tracking-wider mb-1" data-design-text-token="label-md">Contact</h3>
+            <div class="flex items-center gap-gutter-xs text-body-sm text-dark-on-surface-variant">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" class="lucide lucide-mail w-3.5 h-3.5 text-dark-primary shrink-0" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+              <span class="truncate" data-design-text-token="body-sm">[YOUR BUSINESS EMAIL]</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs text-body-sm text-dark-on-surface-variant">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" class="lucide lucide-phone w-3.5 h-3.5 text-dark-primary shrink-0" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+              <span class="truncate" data-design-text-token="body-sm">[YOUR PHONE / WHATSAPP]</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs text-body-sm text-dark-on-surface-variant">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-3.5 h-3.5 text-dark-secondary shrink-0" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span data-design-text-token="body-sm">Global Digital Studio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1 text-center text-body-sm text-dark-on-surface-variant">
+          <p data-design-text-token="body-sm">© 2026 Technova. All Rights Reserved.</p>
+          <p data-design-text-token="body-sm">AI-Powered Digital Growth &amp; Career Branding Studio</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    /**
+     * BACKEND / FORM ENDPOINT INTEGRATION
+     * Replace FORM_ENDPOINT with your production backend API or form service URL
+     * (e.g., Formspree: 'https://formspree.io/f/YOUR_FORM_ID', Web3Forms, or your own REST API).
+     * This script performs a real POST request and never simulates a fake success state.
+     */
+    const FORM_ENDPOINT = ''; // <-- Set your real backend/form endpoint URL here
+
+    const SERVICE_OPTIONS = {
+      business: [
+        'Website Development',
+        'Social Media Design',
+        'AI Video Production',
+        'Branding & Logo Design',
+        'AI Automation',
+        'Landing Page Development',
+        'Other'
+      ],
+      student: [
+        'Portfolio Website',
+        'Resume Building',
+        'LinkedIn Optimization',
+        'Mini Projects',
+        'Final Year Project Guidance',
+        'Personal Branding',
+        'Other'
+      ]
+    };
+
+    function updateServiceOptions(categoryValue) {
+      const serviceSelect = document.getElementById('inq-service');
+      if (!serviceSelect) return;
+      const options = categoryValue === 'Student' ? SERVICE_OPTIONS.student : SERVICE_OPTIONS.business;
+      serviceSelect.innerHTML = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+    }
+
+    function focusInquiryForm() {
+      const nameInput = document.getElementById('inq-name');
+      if (nameInput) {
+        setTimeout(() => nameInput.focus(), 150);
+      }
+    }
+
+    function setFieldError(inputEl, errorEl, message) {
+      if (!inputEl || !errorEl) return;
+      if (message) {
+        inputEl.setAttribute('aria-invalid', 'true');
+        errorEl.textContent = message;
+        errorEl.hidden = false;
+      } else {
+        inputEl.removeAttribute('aria-invalid');
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+      }
+    }
+
+    function validateInquiryForm() {
+      let isValid = true;
+      const nameEl = document.getElementById('inq-name');
+      const emailEl = document.getElementById('inq-email');
+      const phoneEl = document.getElementById('inq-phone');
+      const detailsEl = document.getElementById('inq-details');
+      const consentEl = document.getElementById('inq-consent');
+
+      const nameVal = nameEl.value.trim();
+      const emailVal = emailEl.value.trim();
+      const phoneVal = phoneEl.value.trim();
+      const detailsVal = detailsEl.value.trim();
+
+      if (!nameVal) {
+        setFieldError(nameEl, document.getElementById('err-name'), 'Please enter your full name.');
+        isValid = false;
+      } else {
+        setFieldError(nameEl, document.getElementById('err-name'), '');
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailVal) {
+        setFieldError(emailEl, document.getElementById('err-email'), 'Please enter your email address.');
+        isValid = false;
+      } else if (!emailRegex.test(emailVal)) {
+        setFieldError(emailEl, document.getElementById('err-email'), 'Please enter a valid email address.');
+        isValid = false;
+      } else {
+        setFieldError(emailEl, document.getElementById('err-email'), '');
+      }
+
+      if (phoneVal) {
+        const digitsOnly = phoneVal.replace(/\D/g, '');
+        if (digitsOnly.length < 7 || digitsOnly.length > 15 || !/^[+\d\s\-()]+$/.test(phoneVal)) {
+          setFieldError(phoneEl, document.getElementById('err-phone'), 'Please enter a valid phone or WhatsApp number.');
+          isValid = false;
+        } else {
+          setFieldError(phoneEl, document.getElementById('err-phone'), '');
+        }
+      } else {
+        setFieldError(phoneEl, document.getElementById('err-phone'), '');
+      }
+
+      if (!detailsVal) {
+        setFieldError(detailsEl, document.getElementById('err-details'), 'Please describe your project or requirements.');
+        isValid = false;
+      } else {
+        setFieldError(detailsEl, document.getElementById('err-details'), '');
+      }
+
+      if (!consentEl.checked) {
+        setFieldError(consentEl, document.getElementById('err-consent'), 'Please confirm that Technova may contact you regarding this inquiry.');
+        isValid = false;
+      } else {
+        setFieldError(consentEl, document.getElementById('err-consent'), '');
+      }
+
+      return isValid;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const categorySelect = document.getElementById('inq-category');
+      if (categorySelect) {
+        updateServiceOptions(categorySelect.value);
+        categorySelect.addEventListener('change', (e) => {
+          updateServiceOptions(e.target.value);
+        });
+      }
+
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', () => {
+          const isOpen = !mobileDrawer.hidden;
+          mobileDrawer.hidden = isOpen;
+          mobileToggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileDrawer.hidden = true;
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const form = document.getElementById('project-inquiry-form');
+      const submitBtn = document.getElementById('inq-submit-btn');
+      const submitLabel = document.getElementById('inq-submit-label');
+      const successBanner = document.getElementById('form-success-banner');
+      const errorBanner = document.getElementById('form-error-banner');
+      const errorText = document.getElementById('form-error-text');
+      let isSubmitting = false;
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (isSubmitting) return;
+
+          successBanner.hidden = true;
+          errorBanner.hidden = true;
+
+          if (!validateInquiryForm()) {
+            return;
+          }
+
+          if (!FORM_ENDPOINT) {
+            errorText.textContent = 'Form backend endpoint is not configured yet. Set FORM_ENDPOINT in the page script or contact us via email/WhatsApp.';
+            errorBanner.hidden = false;
+            return;
+          }
+
+          isSubmitting = true;
+          submitBtn.disabled = true;
+          submitLabel.textContent = 'Sending Inquiry...';
+
+          const payload = {
+            fullName: document.getElementById('inq-name').value.trim(),
+            email: document.getElementById('inq-email').value.trim(),
+            phone: document.getElementById('inq-phone').value.trim(),
+            userCategory: document.getElementById('inq-category').value,
+            interestedIn: document.getElementById('inq-service').value,
+            budget: document.getElementById('inq-budget').value,
+            timeline: document.getElementById('inq-timeline').value,
+            requirements: document.getElementById('inq-details').value.trim(),
+            contactMethod: form.querySelector('input[name="contactMethod"]:checked')?.value || 'Email',
+            consent: document.getElementById('inq-consent').checked
+          };
+
+          try {
+            const response = await fetch(FORM_ENDPOINT, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+              throw new Error(`Server returned ${response.status}`);
+            }
+
+            form.reset();
+            updateServiceOptions(document.getElementById('inq-category').value);
+            successBanner.hidden = false;
+          } catch (err) {
+            errorText.textContent = 'We could not send your inquiry right now. Please try again or reach out directly via email or WhatsApp.';
+            errorBanner.hidden = false;
+          } finally {
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            submitLabel.textContent = 'Send Project Inquiry';
+          }
+        });
+      }
+    });
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
